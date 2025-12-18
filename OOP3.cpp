@@ -1,0 +1,99 @@
+#include <iostream>
+using namespace std;
+
+class User {
+protected:
+    string name;
+    int id;
+
+public:
+    User(string n, int i) {
+        name = n;
+        id = i;
+        cout << "User constructor called" << endl;
+    
+    }
+
+    void login() {
+        cout << name << " logged in" << endl;
+    }
+
+    void logout() {
+        cout << name << " logged out" << endl;
+    }
+        
+   ~User() {
+        cout << "User destructor called" << endl;
+    }
+};
+
+class Student : public User {
+public:
+    Student(string n, int i) : User(n, i) {
+        cout << "Student constructor called" << endl;
+    }
+
+    void registerCourse() {
+        cout << "Student registered course" << endl;
+    }
+
+    ~Student() {
+        cout << "Student destructor called" << endl;
+    }
+};
+
+class Teacher : public User {
+public:
+    Teacher(string n, int i) : User(n, i) {
+        cout << "Teacher constructor called" << endl;
+    }
+
+    void uploadMarks() {
+        cout << "Teacher uploaded marks" << endl;
+    }
+
+    ~Teacher() {
+        cout << "Teacher destructor called" << endl;
+    }
+};
+
+class Admin : public User {
+public:
+    Admin(string n, int i) : User(n, i) {
+        cout << "Admin constructor called" << endl;
+    }
+
+    void manageSystem() {
+        cout << "Admin managing system" << endl;
+    }
+
+    ~Admin() {
+        cout << "Admin destructor called" << endl;
+    }
+};
+
+int main() {
+
+    cout << "Creating Student Object" << endl;
+    Student s("Ayesha", 101);
+    s.login();
+    s.registerCourse();
+    s.logout();
+
+    cout << endl;
+
+    cout << "Creating Teacher Object" << endl;
+    Teacher t("Ali", 201);
+    t.login();
+    t.uploadMarks();
+    t.logout();
+
+    cout << endl;
+
+    cout << "Creating Admin Object" << endl;
+    Admin a("Sara", 301);
+    a.login();
+    a.manageSystem();
+    a.logout();
+    return 0;
+}

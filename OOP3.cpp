@@ -22,7 +22,7 @@ public:
         cout << name << " logged out" << endl;
     }
         
-   ~User() {
+ virtual ~User() {
         cout << "User destructor called" << endl;
     }
 };
@@ -97,3 +97,4 @@ int main() {
     a.logout();
     return 0;
 }
+

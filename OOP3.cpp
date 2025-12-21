@@ -11,7 +11,7 @@ public:
         name = n;
         id = i;
         cout << "User constructor called" << endl;
-    
+
     }
 
     void login() {
@@ -21,8 +21,8 @@ public:
     void logout() {
         cout << name << " logged out" << endl;
     }
-        
- virtual ~User() {
+
+  virtual ~User() {
         cout << "User destructor called" << endl;
     }
 };
@@ -34,7 +34,7 @@ public:
     }
 
     void registerCourse() {
-        cout << "Student registered course" << endl;
+        cout << "Student registered course HAVING ID "<<id << endl;
     }
 
     ~Student() {
@@ -49,7 +49,7 @@ public:
     }
 
     void uploadMarks() {
-        cout << "Teacher uploaded marks" << endl;
+        cout << "Teacher"<<name<<" uploaded marks of student" << endl;
     }
 
     ~Teacher() {
@@ -64,7 +64,7 @@ public:
     }
 
     void manageSystem() {
-        cout << "Admin managing system" << endl;
+        cout << "Admin "<<name<<"managing system having id "<<id << endl;
     }
 
     ~Admin() {
@@ -75,7 +75,7 @@ public:
 int main() {
 
     cout << "Creating Student Object" << endl;
-    Student s("Ayesha", 101);
+    Student s("Ayesha", 222);
     s.login();
     s.registerCourse();
     s.logout();
@@ -83,7 +83,7 @@ int main() {
     cout << endl;
 
     cout << "Creating Teacher Object" << endl;
-    Teacher t("Ali", 201);
+    Teacher t("Ali", 111);
     t.login();
     t.uploadMarks();
     t.logout();
@@ -91,10 +91,9 @@ int main() {
     cout << endl;
 
     cout << "Creating Admin Object" << endl;
-    Admin a("Sara", 301);
+    Admin a("Sara", 333);
     a.login();
     a.manageSystem();
     a.logout();
     return 0;
 }
-
